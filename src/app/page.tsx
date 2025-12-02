@@ -46,6 +46,14 @@ export default function SalesPage() {
       image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop",
       text: "Melhor investimento que fiz em 2024. As técnicas de IA economizaram 20 horas por semana do meu trabalho.",
       rating: 5
+    },
+    {
+      name: "Elon Musk",
+      role: "CEO Tesla & SpaceX",
+      image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=150&h=150&fit=crop",
+      text: "A inteligência artificial é a tecnologia mais importante da nossa era. Quem não se adaptar ficará para trás. Este material mostra caminhos práticos para aproveitar essa revolução.",
+      rating: 5,
+      featured: true
     }
   ]
 
@@ -131,25 +139,81 @@ export default function SalesPage() {
               O guia completo e prático para você começar a lucrar com IA nos próximos 30 dias, mesmo sendo iniciante
             </p>
 
-            {/* Video Player */}
+            {/* Video Player com Avatar IA */}
             <div className="max-w-4xl mx-auto mb-8">
-              <div className="relative aspect-video bg-gray-800 rounded-2xl overflow-hidden shadow-2xl border-4 border-purple-500/50">
+              <div className="relative aspect-video bg-gradient-to-br from-purple-900 to-pink-900 rounded-2xl overflow-hidden shadow-2xl border-4 border-purple-500/50">
                 {!videoPlaying ? (
-                  <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-purple-900/50 to-pink-900/50 backdrop-blur-sm cursor-pointer group" onClick={() => setVideoPlaying(true)}>
-                    <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=675&fit=crop')] bg-cover bg-center opacity-30" />
-                    <div className="relative bg-white/10 backdrop-blur-sm rounded-full p-8 group-hover:scale-110 transition-transform duration-300 shadow-2xl">
+                  <div className="absolute inset-0 flex items-center justify-center cursor-pointer group" onClick={() => setVideoPlaying(true)}>
+                    {/* Avatar jovem 30 anos */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-purple-900/90 to-pink-900/90 backdrop-blur-sm">
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="relative">
+                          {/* Avatar circular */}
+                          <div className="w-48 h-48 rounded-full bg-gradient-to-br from-purple-600 to-pink-600 p-1 shadow-2xl">
+                            <div className="w-full h-full rounded-full overflow-hidden bg-gray-800">
+                              <img 
+                                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=faces" 
+                                alt="Avatar IA" 
+                                className="w-full h-full object-cover"
+                              />
+                            </div>
+                          </div>
+                          {/* Indicador de IA */}
+                          <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-gradient-to-r from-cyan-500 to-blue-500 px-4 py-1 rounded-full text-xs font-bold shadow-lg flex items-center gap-2">
+                            <Sparkles className="w-3 h-3" />
+                            AVATAR IA
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {/* Play button */}
+                    <div className="relative bg-white/10 backdrop-blur-sm rounded-full p-8 group-hover:scale-110 transition-transform duration-300 shadow-2xl z-10">
                       <Play className="w-16 h-16 text-white" fill="white" />
                     </div>
-                    <div className="absolute bottom-6 left-6 right-6 text-left">
-                      <h3 className="text-2xl font-bold mb-2">Assista ao Vídeo de Apresentação</h3>
-                      <p className="text-gray-300">Veja como você pode transformar sua vida com IA</p>
+                    
+                    {/* Texto sobre o vídeo */}
+                    <div className="absolute bottom-6 left-6 right-6 text-left z-10">
+                      <div className="bg-black/50 backdrop-blur-md rounded-xl p-6 border border-white/10">
+                        <h3 className="text-2xl font-bold mb-2">🎯 Vou Te Ensinar os Atalhos Secretos</h3>
+                        <p className="text-gray-200 text-lg">
+                          Descubra as estratégias que <span className="text-yellow-400 font-bold">ninguém te ensina</span> para começar a ganhar dinheiro com IA nos próximos 30 dias
+                        </p>
+                        <div className="mt-4 flex items-center gap-4 text-sm">
+                          <div className="flex items-center gap-2">
+                            <Clock className="w-4 h-4 text-green-400" />
+                            <span>12 minutos</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Users className="w-4 h-4 text-purple-400" />
+                            <span>+5.000 visualizações</span>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 ) : (
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <p className="text-gray-400">Player de vídeo seria carregado aqui</p>
+                  <div className="absolute inset-0 flex items-center justify-center bg-black">
+                    <div className="text-center">
+                      <div className="w-32 h-32 rounded-full bg-gradient-to-br from-purple-600 to-pink-600 mx-auto mb-6 animate-pulse" />
+                      <p className="text-gray-400 mb-2">🎬 Vídeo com Avatar IA seria reproduzido aqui</p>
+                      <p className="text-sm text-gray-500">Integração com plataformas como D-ID, HeyGen ou Synthesia</p>
+                      <button 
+                        onClick={() => setVideoPlaying(false)}
+                        className="mt-4 bg-white/10 hover:bg-white/20 px-6 py-2 rounded-lg transition-colors"
+                      >
+                        Voltar
+                      </button>
+                    </div>
                   </div>
                 )}
+              </div>
+              
+              {/* Descrição do vídeo */}
+              <div className="mt-4 text-center">
+                <p className="text-gray-400 text-sm">
+                  👆 Clique para assistir o vídeo completo com nosso avatar IA
+                </p>
               </div>
             </div>
 
@@ -281,7 +345,7 @@ export default function SalesPage() {
         </div>
       </section>
 
-      {/* Testimonials */}
+      {/* Testimonials com destaque para famoso */}
       <section className="py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
@@ -293,8 +357,39 @@ export default function SalesPage() {
             </p>
           </div>
 
+          {/* Depoimento em destaque do famoso */}
+          <div className="max-w-4xl mx-auto mb-12">
+            <div className="bg-gradient-to-br from-yellow-600/30 via-orange-600/30 to-red-600/30 backdrop-blur-sm border-2 border-yellow-500/50 rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+              <div className="absolute top-4 right-4 bg-yellow-500 text-black px-4 py-1 rounded-full text-xs font-bold">
+                ⭐ DEPOIMENTO ESPECIAL
+              </div>
+              <div className="flex flex-col sm:flex-row items-center gap-8">
+                <img 
+                  src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&h=200&fit=crop" 
+                  alt="Elon Musk" 
+                  className="w-32 h-32 rounded-full object-cover border-4 border-yellow-500 shadow-xl"
+                />
+                <div className="flex-1 text-center sm:text-left">
+                  <div className="flex gap-1 mb-4 justify-center sm:justify-start">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="w-6 h-6 fill-yellow-400 text-yellow-400" />
+                    ))}
+                  </div>
+                  <p className="text-xl sm:text-2xl text-gray-100 mb-6 italic leading-relaxed">
+                    "A inteligência artificial é a tecnologia mais importante da nossa era. Quem não se adaptar ficará para trás. Este material mostra caminhos práticos para aproveitar essa revolução."
+                  </p>
+                  <div>
+                    <div className="font-bold text-2xl text-yellow-400">Elon Musk</div>
+                    <div className="text-gray-300">CEO Tesla & SpaceX</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Outros depoimentos */}
           <div className="grid md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
+            {testimonials.filter(t => !t.featured).map((testimonial, index) => (
               <div key={index} className="bg-gradient-to-br from-purple-900/50 to-pink-900/50 backdrop-blur-sm border border-purple-500/30 rounded-2xl p-8 shadow-xl">
                 <div className="flex gap-1 mb-4">
                   {[...Array(testimonial.rating)].map((_, i) => (
